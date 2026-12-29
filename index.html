@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0756b8">
+  <meta name="description" content="Classic four-player Ludo board game. Play locally on one device.">
+  <title>Ludo Game</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">L</span><div><b>LUDO GAME</b><small>CLASSIC • LOCAL PLAY</small></div></div>
+      <button id="soundBtn" class="sound-btn" aria-label="Toggle sound">🔊</button>
+    </header>
+
+    <section class="game-wrap">
+      <div class="dice-row top-row">
+        <section class="dice-panel red-panel" data-player="red">
+          <div class="player-tag"><span class="pin red-pin"></span><b>RED</b><small>PLAYER 2</small></div>
+          <button class="dice-button" data-roll="red" aria-label="Roll red dice"><span class="die-face">–</span><small>ROLL</small></button>
+        </section>
+        <section class="dice-panel green-panel" data-player="green">
+          <div class="player-tag"><span class="pin green-pin"></span><b>GREEN</b><small>PLAYER 3</small></div>
+          <button class="dice-button" data-roll="green" aria-label="Roll green dice"><span class="die-face">–</span><small>ROLL</small></button>
+        </section>
+      </div>
+
+      <div class="board-frame">
+        <div id="board" class="board" aria-label="Ludo board">
+          <div class="home red-home"><div class="home-label">PLAYER 2</div><div class="yard" id="yard-red"></div></div>
+          <div class="home green-home"><div class="home-label">PLAYER 3</div><div class="yard" id="yard-green"></div></div>
+          <div class="home blue-home"><div class="home-label">PLAYER 1</div><div class="yard" id="yard-blue"></div></div>
+          <div class="home yellow-home"><div class="home-label">PLAYER 4</div><div class="yard" id="yard-yellow"></div></div>
+          <div id="track" class="track"></div>
+          <div class="center"><div class="center-triangle t-red"></div><div class="center-triangle t-green"></div><div class="center-triangle t-blue"></div><div class="center-triangle t-yellow"></div><div class="center-label">HOME</div></div>
+        </div>
+      </div>
+
+      <div class="dice-row bottom-row">
+        <section class="dice-panel blue-panel active" data-player="blue">
+          <div class="player-tag"><span class="pin blue-pin"></span><b>BLUE</b><small>PLAYER 1</small></div>
+          <button class="dice-button" data-roll="blue" aria-label="Roll blue dice"><span class="die-face">⚀</span><small>ROLL</small></button>
+        </section>
+        <div class="turn-note" id="turnNote">BLUE PLAYER 1 — YOUR TURN</div>
+        <section class="dice-panel yellow-panel" data-player="yellow">
+          <div class="player-tag"><span class="pin yellow-pin"></span><b>YELLOW</b><small>PLAYER 4</small></div>
+          <button class="dice-button" data-roll="yellow" aria-label="Roll yellow dice"><span class="die-face">–</span><small>ROLL</small></button>
+        </section>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <button id="newGame" class="menu-btn">☷ <span>NEW GAME</span></button>
+      <p id="message" role="status">Roll a six to bring a token out of your yard.</p>
+      <button id="rulesBtn" class="rules-btn">RULES</button>
+    </footer>
+  </main>
+
+  <dialog id="rulesDialog">
+    <h2>Classic Ludo Rules</h2>
+    <ul>
+      <li>Roll a 6 to move a token out of your yard.</li>
+      <li>After rolling, tap one of your highlighted tokens to move it.</li>
+      <li>Landing on an opponent sends that token back to its yard, except on safe squares.</li>
+      <li>Roll a 6 to get another turn.</li>
+      <li>Move all four tokens to the centre to win.</li>
+    </ul>
+    <button id="closeRules" class="dialog-close">Got it</button>
+  </dialog>
+  <script src="script.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("service-worker.js").catch(()=>{}));
+  </script>
+</body>
+</html>
